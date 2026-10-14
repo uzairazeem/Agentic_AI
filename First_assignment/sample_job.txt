@@ -1,0 +1,42 @@
+Job Description: Senior Software Engineer
+
+Company: TechInnovate Solutions
+Location: New York, NY | Remote OK
+
+About the Role:
+We are looking for an experienced Senior Software Engineer to join our growing team. The ideal candidate will have strong expertise in Python development and modern web frameworks, with a focus on building scalable, high-performance applications.
+
+Key Responsibilities:
+• Design, develop, and maintain scalable web applications using Python and Django
+• Lead architectural decisions and mentor junior team members
+• Collaborate with product managers and designers to define and deliver features
+• Ensure code quality through code reviews and automated testing
+• Optimize application performance and scalability
+• Mentor junior developers and conduct code reviews
+
+Required Qualifications:
+• 5+ years of professional software development experience
+• Strong proficiency in Python and Django framework
+• Experience with RESTful APIs and microservices architecture
+• Knowledge of database design and optimization (PostgreSQL preferred)
+• Understanding of Docker and containerization
+• Experience with Agile/Scrum methodology
+• Excellent problem-solving and communication skills
+
+Preferred Qualifications:
+• Experience with React or Vue.js front-end frameworks
+• Knowledge of cloud platforms (AWS, GCP, or Azure)
+• Certification in Python or Django
+• Experience with test-driven development (TDD)
+• Contribution to open-source projects
+
+Benefits:
+• Competitive salary + equity
+• Remote work flexibility
+• Health, dental, and vision insurance
+• Professional development budget
+• Annual conference stipend
+• Flexible working hours
+
+To Apply:
+Please submit your resume and a brief cover letter explaining why you'd be a great fit for our team.

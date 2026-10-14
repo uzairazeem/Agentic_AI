@@ -1,0 +1,41 @@
+John Doe
+Software Engineer
+john.doe@email.com | (555) 123-4567 | linkedin.com/in/johndoe
+
+PROFESSIONAL SUMMARY
+Software Engineer with 3+ years of experience in full-stack web development. Strong background in Python, JavaScript, and modern frameworks. Proven ability to deliver scalable web applications and collaborate with cross-functional teams.
+
+TECHNICAL SKILLS
+• Languages: Python, JavaScript, TypeScript, SQL
+• Frameworks: Django, Flask, React, Node.js
+• Tools: Git, Docker, Jenkins, PostgreSQL, MySQL
+• Methodologies: Agile, Scrum, Test-Driven Development (TDD)
+• Operating Systems: Linux, Windows Server
+
+PROFESSIONAL EXPERIENCE
+
+Software Engineer | TechStart Inc. | June 2022 – Present
+• Develop and maintain web applications using Django and React frameworks
+• Collaborate with UI/UX designers to implement responsive interfaces
+• Write clean, maintainable code following best practices and PEP 8 standards
+• Participate in code reviews and mentor junior developers
+• Deploy applications using Docker and AWS services
+• Improve application performance by 30% through optimization
+
+Junior Developer | WebSolutions Co. | January 2020 – May 2022
+• Assisted in developing client websites using HTML, CSS, and JavaScript
+• Maintained and updated existing web applications
+• Debugged and resolved reported issues
+• Learned Python for backend development and automation scripts
+
+EDUCATION
+
+Bachelor of Science in Computer Science | University of Technology | 2016 – 2020
+• Relevant Courses: Data Structures, Algorithms, Database Systems, Web Development
+• GPA: 3.4/4.0
+• Projects: E-commerce platform, Task management system
+
+PERSONAL PROJECTS
+• Task Manager App: Full-stack application for task organization (React + Django)
+• Weather API Integration: Python script fetching and displaying weather data
+• Automated Report Generator: Python script automating monthly report creation
