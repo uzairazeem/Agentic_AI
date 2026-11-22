@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobFit - Job Application Helper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <h1>
+                <span>JobFit</span>
+                <small>Job Application Helper</small>
+            </h1>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Upload Form -->
+        <div class="form-card">
+            <h2>📄 JobFit Analyzer</h2>
+            
+            <form id="analysisForm">
+                <div class="form-group">
+                    <label for="cv_file">Upload Your CV (PDF, TXT, or DOCX)</label>
+                    <input type="file" id="cv_file" name="cv_file" accept=".pdf,.txt,.docx">
+                    <small>Supported: PDF, TXT, DOCX files (max 16MB)</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="job_description">Paste Job Description</label>
+                    <textarea id="job_description" name="job_description" rows="5" placeholder="Paste the full job description here..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Analyze Match
+                </button>
+            </form>
+        </div>
+
+        <!-- Results Section (Hidden by Default) -->
+        <div class="results-card hidden" id="resultsCard">
+            <div class="result-header">
+                Analysis Results
+            </div>
+            <div class="result-content">
+                <div class="match-score">
+                    <div>Match Score</div>
+                    <div class="percentage">0%</div>
+                </div>
+                
+                <div class="keywords-section">
+                    <h3>✅ Matching Keywords <span id="matchingCount">0</span></h3>
+                    <div class="keywords-list" id="matchingKeywords"></div>
+                </div>
+                
+                <div class="keywords-section">
+                    <h3>❌ Missing Keywords <span id="missingCount">0</span></h3>
+                    <div class="keywords-list" id="missingKeywords"></div>
+                </div>
+                
+                <h3>💡 Tailored Suggestions</h3>
+                <div class="suggestions-list" id="suggestionsList"></div>
+                
+                <div class="optimized-preview" id="optimizedPreview">
+                    <strong>Optimized CV Preview:</strong> <span id="previewText">Upload and analyze to see suggestions.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flash Messages Container -->
+    <div id="messages"></div>
+
+    <script>
+        // Form handling
+        document.getElementById('analysisForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            
+            fetch('/analyze', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showMessage(data.error, 'error');
+                    return;
+                }
+                
+                // Show results
+                document.getElementById('resultsCard').classList.remove('hidden');
+                
+                // Update match score
+                const matchScore = data.match_score;
+                document.querySelector('.percentage').textContent = matchScore + '%';
+                
+                // Update matching keywords
+                const matchingCount = data.matching_keywords.length;
+                document.getElementById('matchingCount').textContent = matchingCount;
+                const matchingKeywordsDiv = document.getElementById('matchingKeywords');
+                matchingKeywordsDiv.innerHTML = '';
+                data.matching_keywords.forEach(kw => {
+                    const tag = document.createElement('span');
+                    tag.className = 'keyword-tag';
+                    tag.textContent = kw;
+                    matchingKeywordsDiv.appendChild(tag);
+                });
+                
+                // Update missing keywords
+                const missingCount = data.missing_keywords.length;
+                document.getElementById('missingCount').textContent = missingCount;
+                const missingKeywordsDiv = document.getElementById('missingKeywords');
+                missingKeywordsDiv.innerHTML = '';
+                data.missing_keywords.forEach(kw => {
+                    const tag = document.createElement('span');
+                    tag.className = 'missing-keyword';
+                    tag.textContent = kw;
+                    missingKeywordsDiv.appendChild(tag);
+                });
+                
+                // Update suggestions
+                const suggestionsList = document.getElementById('suggestionsList');
+                suggestionsList.innerHTML = '';
+                
+                data.suggestions.forEach(suggestion => {
+                    const div = document.createElement('div');
+                    div.className = `suggestion-item ${suggestion.priority}`;
+                    
+                    // Determine priority class
+                    let priorityClass = 'medium';
+                    if (suggestion.priority === 'high') priorityClass = 'high';
+                    else if (suggestion.priority === 'low') priorityClass = 'low';
+                    
+                    div.classList.add(priorityClass);
+                    
+                    div.innerHTML = `
+                        <h4>${suggestion.title}</h4>
+                        <p>${suggestion.description}</p>
+                        <p class="action">${suggestion.action}</p>
+                    `;
+                    
+                    suggestionsList.appendChild(div);
+                });
+                
+                // Update optimized CV preview
+                document.getElementById('previewText').textContent = 
+                    `Match score: ${matchScore}% - See suggestions above for specific changes.`;
+                
+                showMessage('Analysis complete! Review the suggestions below.', 'success');
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showMessage('An error occurred. Please try again.', 'error');
+            });
+        });
+        
+        // Show message function
+        function showMessage(text, type) {
+            const messagesDiv = document.getElementById('messages');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = text;
+            messagesDiv.innerHTML = '';
+            messagesDiv.appendChild(alert);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
